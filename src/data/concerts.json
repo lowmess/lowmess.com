@@ -1,5 +1,13 @@
 [
 	{
+		"id": 35,
+		"date": "2026-12-09",
+		"headliner": "The Bobby Lees",
+		"openers": ["Forty Feet Tall", "Buddy Wynkoop"],
+		"venue": "Aladdin Theater",
+		"with": ["Aaron"]
+	},
+	{
 		"id": 34,
 		"date": "2026-11-12",
 		"headliner": "Portugal. The Man with the Oregon Symphony",
