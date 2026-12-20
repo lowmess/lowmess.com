@@ -1,5 +1,14 @@
 [
 	{
+		"id": 58,
+		"date": "2026-12-18",
+		"title": "Dune: Part Three",
+		"format": "70mm",
+		"venue": "Hollywood Theatre",
+		"with": ["Tommy"],
+		"link": "https://boxd.it/hSZ2qJ"
+	},
+	{
 		"id": 57,
 		"date": "2026-12-14",
 		"title": "Hundreds of Beavers",
