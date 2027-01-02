@@ -22,11 +22,11 @@ updates:
           - "typescript"
       linting:
         patterns:
-          - "eslint*"
-          - "typescript-eslint"
+          - "oxlint"
       formatting:
         patterns:
-          - "prettier*"
+          - "oxfmt"
+          - "@astrojs/compiler-rs"
       pre-commit:
         patterns:
           - "husky"
