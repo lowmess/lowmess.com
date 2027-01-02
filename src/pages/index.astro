@@ -20,8 +20,8 @@ const latestPost = (
 <GlobalLayout>
 	<h1>My name is Alec&nbsp;Lomas, and I make websites.</h1>
 
-	<NumberedSection
-		><SectionHeading>Introduction</SectionHeading>
+	<NumberedSection>
+		<SectionHeading>Introduction</SectionHeading>
 
 		<p>
 			For over a decade, I have been building marketing &amp; eCommerce
@@ -31,25 +31,23 @@ const latestPost = (
 		</p>
 
 		<p>
-			Outside of work you can usually find me at a <a href="/events"
-				>concert or film screening</a
-			> or riding my bicycle around beautiful Portland, Oregon.
+			Outside of work you can usually find me at a{" "}
+			<a href="/events">concert or film screening</a> or riding my bicycle
+			around beautiful Portland, Oregon.
 		</p>
 	</NumberedSection>
 
-	{
-		latestPost && (
-			<NumberedSection>
-				<SectionHeading>Latest blog post</SectionHeading>
+	{latestPost && (
+		<NumberedSection>
+			<SectionHeading>Latest blog post</SectionHeading>
 
-				<p>
-					&ldquo;
-					<a href={`/blog/${latestPost.id}`}>{latestPost.data.title}</a>
-					&rdquo;: <span set:html={latestPost.data.description} />
-				</p>
-			</NumberedSection>
-		)
-	}
+			<p>
+				&ldquo;
+				<a href={`/blog/${latestPost.id}`}>{latestPost.data.title}</a>
+				&rdquo;: <span set:html={latestPost.data.description} />
+			</p>
+		</NumberedSection>
+	)}
 
 	<style>
 		h1 {
@@ -70,7 +68,7 @@ const latestPost = (
 		}
 
 		p + p {
-			margin-block-start: var(--rhythm-md);
+			margin-block-start: var(--rhythm-lg);
 		}
 
 		a {

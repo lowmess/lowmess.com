@@ -53,6 +53,10 @@ body > main {
 	}
 }
 
+:where(h1, h2, h3, h4, h5, h6, p, li, code) {
+	text-box: trim-both cap alphabetic;
+}
+
 :is(code, pre) {
 	font-family: var(--font-family-fira-code);
 	color: currentColor;

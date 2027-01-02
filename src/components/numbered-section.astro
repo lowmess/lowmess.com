@@ -24,7 +24,7 @@ const { as: Tag = "div", class: className, ...props } = Astro.props;
 		&::before,
 		&::after {
 			position: absolute;
-			top: round(down, calc(var(--size) * -0.1625), 1px);
+			top: round(down, calc(var(--size) * -0.3125), 1px);
 			left: calc(
 				var(--content-padding-inline-start) * -1 - (var(--size) * 0.5) -
 					(var(--outline-width) * 0.5)

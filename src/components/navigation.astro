@@ -4,7 +4,9 @@ import Logo from "#icons/logo.svg";
 ---
 
 <nav>
-	<div class="skip-link"><a href="#main-content">Skip to main content</a></div>
+	<div class="skip-link">
+		<a href="#main-content">Skip to main content</a>
+	</div>
 
 	<a href="/" class="logo" id="navigation-logo">
 		<span class="visually-hidden">Go to homepage</span>
@@ -14,19 +16,21 @@ import Logo from "#icons/logo.svg";
 	<div class="nav-items">
 		<ul>
 			<li>
-				<a href="/" data-current={Astro.url.pathname === "/"}>Home</a>
+				<a href="/" data-current={Astro.url.pathname === "/"}>
+					Home
+				</a>
 			</li>
 
 			<li>
-				<a href="/work" data-current={Astro.url.pathname.includes("/work")}
-					>Work</a
-				>
+				<a href="/work" data-current={Astro.url.pathname.includes("/work")}>
+					Work
+				</a>
 			</li>
 
 			<li>
-				<a href="/blog" data-current={Astro.url.pathname.includes("/blog")}
-					>Blog</a
-				>
+				<a href="/blog" data-current={Astro.url.pathname.includes("/blog")}>
+					Blog
+				</a>
 			</li>
 		</ul>
 
@@ -128,7 +132,7 @@ import Logo from "#icons/logo.svg";
 	}
 
 	li a {
-		padding-block-end: var(--space-xs);
+		padding-block-end: var(--rhythm-xs);
 		padding-inline: calc(var(--space-sm) + var(--space-xs));
 		font-family: var(--font-family-hanken-grotesk);
 		color: var(--color-text-secondary);
@@ -144,7 +148,7 @@ import Logo from "#icons/logo.svg";
 
 	.theme-toggle {
 		position: relative;
-		top: 1px;
+		top: -1px;
 	}
 
 	.skip-link {

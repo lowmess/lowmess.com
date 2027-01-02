@@ -26,137 +26,117 @@ const formatter = new Intl.DateTimeFormat("en-US", {
 	<PageHeading>Resum&eacute;</PageHeading>
 
 	<article class="resume">
-		<div class="logo"><Logo /></div>
+		<div class="logo">
+			<Logo />
+		</div>
 
 		<section class="intro">
 			<h2 class="name">{resume.basics?.name || "Alec Lomas"}</h2>
 
 			<div class="col-layout">
 				<ul class="meta">
-					{
-						resume.basics?.location?.city &&
-							resume.basics?.location?.region && (
-								<li>
-									{resume.basics.location.city}, {resume.basics.location.region}
-								</li>
-							)
-					}
+					{resume.basics?.location?.city && resume.basics?.location?.region && (
+						<li>
+							{resume.basics.location.city}, {resume.basics.location.region}
+						</li>
+					)}
 
-					{
-						resume.basics?.website && (
+					{resume.basics?.website && (
+						<li>
+							<a href="/">
+								{resume.basics.website.replace(/http(s)?:\/\//, "")}
+							</a>
+						</li>
+					)}
+
+					{resume.basics?.email && (
+						<li>
+							<a href={`mailto:${resume.basics.email}`}>
+								{resume.basics.email}
+							</a>
+						</li>
+					)}
+
+					{resume.basics?.profiles?.[0]?.url &&
+						resume.basics?.profiles?.[0]?.username && (
 							<li>
-								<a href="/">
-									{resume.basics.website.replace(/http(s)?:\/\//, "")}
+								<a href={resume.basics.profiles[0].url}>
+									@{resume.basics.profiles[0].username}
 								</a>
 							</li>
-						)
-					}
-
-					{
-						resume.basics?.email && (
-							<li>
-								<a href={`mailto:${resume.basics.email}`}>
-									{resume.basics.email}
-								</a>
-							</li>
-						)
-					}
-
-					{
-						resume.basics?.profiles?.[0]?.url &&
-							resume.basics?.profiles?.[0]?.username && (
-								<li>
-									<a href={resume.basics.profiles[0].url}>
-										@{resume.basics.profiles[0].username}
-									</a>
-								</li>
-							)
-					}
+						)}
 				</ul>
 
-				{
-					resume.basics?.summary && (
-						<p class="summary">{resume.basics.summary}</p>
-					)
-				}
+				{resume.basics?.summary && (
+					<p class="summary">{resume.basics.summary}</p>
+				)}
 			</div>
 		</section>
 
-		{
-			resume.work?.length && (
-				<NumberedSection as="section" class="experience">
-					<SectionHeading>Experience</SectionHeading>
+		{resume.work?.length && (
+			<NumberedSection as="section" class="experience">
+				<SectionHeading>Experience</SectionHeading>
 
-					<div class="experiences">
-						{resume.work.map((job) => (
-							<div class="experience">
-								<h3>
-									{job.website ? (
-										<a href={job.website}>{job.name}</a>
-									) : (
-										job.name
-									)}
-								</h3>
+				<div class="experiences">
+					{resume.work.map((job) => (
+						<div class="experience">
+							<h3>
+								{job.website ? <a href={job.website}>{job.name}</a> : job.name}
+							</h3>
 
-								<div class="col-layout">
-									<div>
-										<p class="job-title">{job.position}</p>
-										<p class="dates">
-											{formatter.format(new Date(job.startDate))}&ndash;
-											{job.endDate && formatter.format(new Date(job.endDate))}
-										</p>
-									</div>
-
-									<p class="summary">{job.summary}</p>
-								</div>
-							</div>
-						))}
-					</div>
-				</NumberedSection>
-			)
-		}
-
-		{
-			resume.education?.length && (
-				<NumberedSection as="section" class="education">
-					<SectionHeading>Education</SectionHeading>
-
-					<div class="schools">
-						{resume.education.map((school) => (
-							<div>
-								<h3>{school.institution}</h3>
-
-								<div class="col-layout">
+							<div class="col-layout">
+								<div>
+									<p class="job-title">{job.position}</p>
 									<p class="dates">
-										{formatter.format(new Date(school.startDate))}&ndash;
-										{school.endDate &&
-											formatter.format(new Date(school.endDate))}
-									</p>
-
-									<p class="summary">
-										{school.studyType} in {school.area}
+										{formatter.format(new Date(job.startDate))}&ndash;
+										{job.endDate && formatter.format(new Date(job.endDate))}
 									</p>
 								</div>
+
+								<p class="summary">{job.summary}</p>
 							</div>
-						))}
-					</div>
-				</NumberedSection>
-			)
-		}
+						</div>
+					))}
+				</div>
+			</NumberedSection>
+		)}
 
-		{
-			resume.skills?.length && (
-				<NumberedSection as="section" class="proficiencies">
-					<SectionHeading>Proficiencies</SectionHeading>
+		{resume.education?.length && (
+			<NumberedSection as="section" class="education">
+				<SectionHeading>Education</SectionHeading>
 
-					<ul class="proficiency-list">
-						{resume.skills.map((skill) => (
-							<li>{skill.name}</li>
-						))}
-					</ul>
-				</NumberedSection>
-			)
-		}
+				<div class="schools">
+					{resume.education.map((school) => (
+						<div>
+							<h3>{school.institution}</h3>
+
+							<div class="col-layout">
+								<p class="dates">
+									{formatter.format(new Date(school.startDate))}&ndash;
+									{school.endDate && formatter.format(new Date(school.endDate))}
+								</p>
+
+								<p class="summary">
+									{school.studyType} in {school.area}
+								</p>
+							</div>
+						</div>
+					))}
+				</div>
+			</NumberedSection>
+		)}
+
+		{resume.skills?.length && (
+			<NumberedSection as="section" class="proficiencies">
+				<SectionHeading>Proficiencies</SectionHeading>
+
+				<ul class="proficiency-list">
+					{resume.skills.map((skill) => (
+						<li>{skill.name}</li>
+					))}
+				</ul>
+			</NumberedSection>
+		)}
 	</article>
 </GlobalLayout>
 
@@ -195,12 +175,12 @@ const formatter = new Intl.DateTimeFormat("en-US", {
 
 	h2:not(.name) {
 		margin-block-start: 0;
-		margin-block-end: var(--rhythm-sm);
+		margin-block-end: var(--rhythm-md);
 	}
 
 	h3 {
 		margin-block-start: 0;
-		margin-block-end: var(--rhythm-xs);
+		margin-block-end: var(--rhythm-md);
 		font-size: var(--font-size-xl);
 	}
 
@@ -222,7 +202,10 @@ const formatter = new Intl.DateTimeFormat("en-US", {
 		margin: 0;
 		padding: 0;
 		list-style-type: none;
-		line-height: var(--line-height-body);
+
+		li + li {
+			margin-block-start: var(--rhythm-sm);
+		}
 	}
 
 	.summary {
@@ -237,7 +220,13 @@ const formatter = new Intl.DateTimeFormat("en-US", {
 	}
 
 	.job-title {
+		margin-block: 0;
 		font-weight: 600;
+	}
+
+	.dates {
+		margin-block-start: var(--rhythm-sm);
+		margin-block-end: 0;
 	}
 
 	.proficiency-list {

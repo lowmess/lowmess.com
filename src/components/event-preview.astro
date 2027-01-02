@@ -9,16 +9,22 @@ const { as: Tag = "div", class: className, ...props } = Astro.props;
 ---
 
 <Tag class:list={["event-preview", className]} {...props}>
-	<slot name="icon"><Ticket /></slot>
+	<slot name="icon">
+		<Ticket />
+	</slot>
 
 	<div>
 		<h3>
 			<slot />
 		</h3>
 
-		<p class="subtext"><slot name="subtext" /></p>
+		<p class="subtext">
+			<slot name="subtext" />
+		</p>
 
-		<p><slot name="metadata" /></p>
+		<p>
+			<slot name="metadata" />
+		</p>
 	</div>
 </Tag>
 
@@ -54,6 +60,8 @@ const { as: Tag = "div", class: className, ...props } = Astro.props;
 	}
 
 	.subtext {
+		margin-block-start: var(--rhythm-sm);
+		margin-block-end: 0;
 		font-size: var(--font-size-md);
 		color: var(--text);
 		line-height: var(--line-height-heading);
@@ -64,7 +72,7 @@ const { as: Tag = "div", class: className, ...props } = Astro.props;
 	}
 
 	p {
-		margin-block-start: var(--rhythm-xs);
+		margin-block-start: var(--rhythm-sm);
 		margin-block-end: 0;
 		font-size: var(--font-size-sm);
 		color: var(--color-text-secondary);

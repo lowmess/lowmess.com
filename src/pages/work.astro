@@ -35,41 +35,38 @@ const projects = (await getCollection("projects")).sort(sortProjects);
 		<SectionHeading>Selected employers</SectionHeading>
 
 		<ul>
-			{
-				selectedEmployers.map((job) => (
-					<li>
-						<a href={job.website} target="_blank" rel="noopener noreferrer">
-							{job.name}
-						</a>
-					</li>
-				))
-			}
+			{selectedEmployers.map((job) => (
+				<li>
+					<a href={job.website} target="_blank" rel="noopener noreferrer">
+						{job.name}
+					</a>
+				</li>
+			))}
 		</ul>
 
 		<p>
-			<a href="/resume" class="resume-link">View resum&eacute; <ArrowRight /></a
-			>
-		</p></NumberedSection
-	>
+			<a href="/resume" class="resume-link">
+				View resum&eacute; <ArrowRight />
+			</a>
+		</p>
+	</NumberedSection>
 
 	<NumberedSection>
 		<SectionHeading>Selected projects</SectionHeading>
 
 		<div class="projects">
-			{
-				projects.map((project) => (
-					<ProjectPreview project={project} class="project" />
-				))
-			}
-		</div></NumberedSection
-	>
+			{projects.map((project) => (
+				<ProjectPreview project={project} class="project" />
+			))}
+		</div>
+	</NumberedSection>
 </GlobalLayout>
 
 <style>
 	ul {
 		display: flex;
 		flex-direction: column;
-		gap: var(--rhythm-sm);
+		gap: var(--rhythm-lg);
 		margin: 0;
 		padding: 0;
 	}
@@ -88,6 +85,10 @@ const projects = (await getCollection("projects")).sort(sortProjects);
 		&:hover {
 			color: var(--color-primary);
 		}
+	}
+
+	p {
+		margin-block-start: var(--rhythm-lg);
 	}
 
 	.resume-link {
@@ -117,6 +118,6 @@ const projects = (await getCollection("projects")).sort(sortProjects);
 	.projects {
 		display: flex;
 		flex-direction: column;
-		gap: var(--rhythm-md);
+		gap: var(--rhythm-lg);
 	}
 </style>

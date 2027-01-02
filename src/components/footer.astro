@@ -23,33 +23,49 @@ const latestPost = (
 		</div>
 
 		<div class="section">
-			{
-				latestPost && (
-					<>
-						<h2>Recent writing</h2>
+			{latestPost && (
+				<>
+					<h2>Recent writing</h2>
 
-						<p>
-							<a href={`/blog/${latestPost.id}`}>{latestPost.data.title}</a>
-						</p>
-					</>
-				)
-			}
+					<p>
+						<a href={`/blog/${latestPost.id}`}>{latestPost.data.title}</a>
+					</p>
+				</>
+			)}
 		</div>
 
 		<div class="section">
 			<h2>On this site</h2>
 
 			<ul>
-				<li><a href="/">Home</a></li>
-				<li><a href="/work">Work</a></li>
-				<li><a href="/blog">Blog</a></li>
+				<li>
+					<a href="/">Home</a>
+				</li>
+				<li>
+					<a href="/work">Work</a>
+				</li>
+				<li>
+					<a href="/blog">Blog</a>
+				</li>
 				<!-- secret posts: <li><a href="/blog/archive">Graveyard</a></li> -->
-				<li><a href="/events">Events</a></li>
-				<li><a href="/archive">Archive</a></li>
-				<li><a href="/uses">Uses</a></li>
-				<li><a href="/colophon">Colophon</a></li>
-				<li><a href="/resume">Resum&eacute;</a></li>
-				<li><a href="/rss.xml">RSS</a></li>
+				<li>
+					<a href="/events">Events</a>
+				</li>
+				<li>
+					<a href="/archive">Archive</a>
+				</li>
+				<li>
+					<a href="/uses">Uses</a>
+				</li>
+				<li>
+					<a href="/colophon">Colophon</a>
+				</li>
+				<li>
+					<a href="/resume">Resum&eacute;</a>
+				</li>
+				<li>
+					<a href="/rss.xml">RSS</a>
+				</li>
 			</ul>
 		</div>
 
@@ -58,18 +74,34 @@ const latestPost = (
 
 			<ul>
 				<li>
-					<a href="https://bsky.app/profile/lowmess.com" rel="me">Bluesky</a>
+					<a href="https://bsky.app/profile/lowmess.com" rel="me">
+						Bluesky
+					</a>
 				</li>
 				<li>
-					<a href="https://letterboxd.com/lowmess/" rel="me">Letterboxd</a>
+					<a href="https://letterboxd.com/lowmess/" rel="me">
+						Letterboxd
+					</a>
 				</li>
 				<li>
-					<a href="https://www.last.fm/user/lowmess" rel="me">Last.fm</a>
+					<a href="https://www.last.fm/user/lowmess" rel="me">
+						Last.fm
+					</a>
 				</li>
-				<li><a href="https://github.com/lowmess" rel="me">GitHub</a></li>
-				<li><a href="https://codepen.io/lowmess" rel="me">CodePen</a></li>
 				<li>
-					<a href="https://linkedin.com/in/lowmess" rel="me">LinkedIn</a>
+					<a href="https://github.com/lowmess" rel="me">
+						GitHub
+					</a>
+				</li>
+				<li>
+					<a href="https://codepen.io/lowmess" rel="me">
+						CodePen
+					</a>
+				</li>
+				<li>
+					<a href="https://linkedin.com/in/lowmess" rel="me">
+						LinkedIn
+					</a>
 				</li>
 			</ul>
 		</div>
@@ -145,7 +177,7 @@ const latestPost = (
 		position: relative;
 		display: flex;
 		flex-direction: column;
-		row-gap: var(--rhythm-sm);
+		row-gap: var(--rhythm-md);
 		border-inline-start: var(--outline-width) solid var(--outline-color);
 		padding-block-start: var(--content-padding-block);
 		padding-block-end: var(--container-padding-block);
@@ -154,7 +186,7 @@ const latestPost = (
 	.section {
 		display: flex;
 		flex-direction: column;
-		gap: var(--rhythm-xs);
+		gap: var(--rhythm-sm);
 
 		@media (min-width: 40em) {
 			flex-direction: row;

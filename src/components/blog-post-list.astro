@@ -29,19 +29,17 @@ const groups = groupPostsByYear(posts);
 	itemtype="https://schema.org/Blog"
 	{...props}
 >
-	{
-		groups.map(({ year, posts }) => (
-			<NumberedSection data-count={year.slice(2)} class="year">
-				{posts.map((post) => (
-					<BlogPostPreview
-						post={post}
-						headingLevel={headingLevel}
-						class="preview"
-					/>
-				))}
-			</NumberedSection>
-		))
-	}
+	{groups.map(({ year, posts }) => (
+		<NumberedSection data-count={year.slice(2)} class="year">
+			{posts.map((post) => (
+				<BlogPostPreview
+					post={post}
+					headingLevel={headingLevel}
+					class="preview"
+				/>
+			))}
+		</NumberedSection>
+	))}
 </Tag>
 
 <style>
@@ -49,11 +47,11 @@ const groups = groupPostsByYear(posts);
 	.year {
 		display: flex;
 		flex-direction: column;
-		gap: var(--rhythm-md);
+		gap: var(--rhythm-lg);
 		align-items: baseline;
 
-		@media (min-width: 30em) {
-			gap: var(--rhythm-lg);
+		@media (min-width: 48em) {
+			gap: var(--rhythm-xl);
 		}
 
 		@media print {
