@@ -47,13 +47,13 @@
   },
   "devDependencies": {
     "@astrojs/compiler-rs": "^0.6.0",
-    "@types/node": "^22.20.1",
-    "@types/react": "^19.3.0",
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
     "husky": "^9.1.7",
     "lint-staged": "^17.7.0",
     "oxfmt": "^0.84.0",
     "oxlint": "^1.99.0",
-    "typescript": "^6.0.3"
+    "typescript": "^7.1.2"
   },
   "lint-staged": {
     "!(*.d.ts)*.{js,cjs,mjs,jsx,ts,tsx,astro}": [
