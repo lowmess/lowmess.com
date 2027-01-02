@@ -46,25 +46,22 @@
     "ultrahtml": "^1.7.0"
   },
   "devDependencies": {
-    "@eslint/js": "^10.0.1",
+    "@astrojs/compiler-rs": "^0.6.0",
     "@types/node": "^22.20.1",
     "@types/react": "^19.3.0",
-    "eslint": "^10.17.0",
-    "eslint-plugin-astro": "^3.2.3",
     "husky": "^9.1.7",
     "lint-staged": "^17.7.0",
-    "prettier": "^3.10.3",
-    "prettier-plugin-astro": "^1.1.2",
-    "typescript": "^6.0.3",
-    "typescript-eslint": "^8.76.0"
+    "oxfmt": "^0.84.0",
+    "oxlint": "^1.99.0",
+    "typescript": "^6.0.3"
   },
   "lint-staged": {
     "!(*.d.ts)*.{js,cjs,mjs,jsx,ts,tsx,astro}": [
-      "eslint --fix --max-warnings 0 --no-warn-ignored",
-      "prettier --write"
+      "oxlint --fix --max-warnings 0",
+      "oxfmt"
     ],
-    "*.{json,css,md}": [
-      "prettier --write"
+    "*.{json,css,md,mdx}": [
+      "oxfmt"
     ]
   }
 }

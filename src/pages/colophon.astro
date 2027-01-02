@@ -13,8 +13,8 @@ const {
 		"node_modules/sanitize.css": { version: sanitizeCSSVersion },
 		"node_modules/shiki": { version: shikiVersion },
 		"node_modules/satori": { version: satoriVersion },
-		"node_modules/eslint": { version: eslintVersion },
-		"node_modules/prettier": { version: prettierVersion },
+		"node_modules/oxlint": { version: oxlintVersion },
+		"node_modules/oxfmt": { version: oxfmtVersion },
 	},
 } = pkg;
 ---
@@ -27,9 +27,9 @@ const {
 
 		<ul>
 			<li class="framboisier">
-				<a href="https://www.futurefonts.com/schmerbertype/framboisier"
-					>Framboisier</a
-				>
+				<a href="https://www.futurefonts.com/schmerbertype/framboisier">
+					Framboisier
+				</a>
 			</li>
 
 			<li class="hanken-grotesk">
@@ -47,58 +47,62 @@ const {
 
 		<ul class="packages">
 			<li>
-				<a href="https://astro.build"
-					>Astro <span class="version">{astroVersion}</span></a
-				>
+				<a href="https://astro.build">
+					Astro <span class="version">{astroVersion}</span>
+				</a>
 			</li>
 
 			<li>
-				<a href="https://www.typescriptlang.org/"
-					>TypeScript <span class="version">{typescriptVersion}</span></a
-				>
+				<a href="https://www.typescriptlang.org/">
+					TypeScript <span class="version">{typescriptVersion}</span>
+				</a>
 			</li>
 
 			<li>
-				<a href="https://csstools.github.io/sanitize.css/"
-					>sanitize.css <span class="version">{sanitizeCSSVersion}</span></a
-				>
+				<a href="https://csstools.github.io/sanitize.css/">
+					sanitize.css <span class="version">{sanitizeCSSVersion}</span>
+				</a>
 			</li>
 
 			<li>
-				<a href="https://shiki.matsu.io/"
-					>Shiki <span class="version">{shikiVersion}</span></a
-				>
+				<a href="https://shiki.matsu.io/">
+					Shiki <span class="version">{shikiVersion}</span>
+				</a>
 			</li>
 
 			<li>
-				<a href="https://github.com/vercel/satori"
-					>Satori <span class="version">{satoriVersion}</span></a
-				>
+				<a href="https://github.com/vercel/satori">
+					Satori <span class="version">{satoriVersion}</span>
+				</a>
 			</li>
 
 			<li>
-				<a href="https://eslint.org/"
-					>ESLint <span class="version">{eslintVersion}</span></a
-				>
+				<a href="https://oxc.rs/">
+					Oxlint <span class="version">{oxlintVersion}</span>
+				</a>
 			</li>
 
 			<li>
-				<a href="https://prettier.io/"
-					>Prettier <span class="version">{prettierVersion}</span></a
-				>
+				<a href="https://oxc.rs/">
+					Oxfmt <span class="version">{oxfmtVersion}</span>
+				</a>
 			</li>
-		</ul></NumberedSection
-	>
+		</ul>
+	</NumberedSection>
 
 	<NumberedSection>
 		<SectionHeading>Infrastructure</SectionHeading>
 
 		<ul>
-			<li><a href="https://github.com">GitHub</a></li>
+			<li>
+				<a href="https://github.com">GitHub</a>
+			</li>
 
-			<li><a href="https://netlify.com">Netlify</a></li>
-		</ul></NumberedSection
-	>
+			<li>
+				<a href="https://netlify.com">Netlify</a>
+			</li>
+		</ul>
+	</NumberedSection>
 </GlobalLayout>
 
 <style>

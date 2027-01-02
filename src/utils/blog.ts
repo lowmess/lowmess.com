@@ -31,9 +31,9 @@ export function groupPostsByYear(
 		.sort(([firstYear], [secondYear]) => {
 			return secondYear.localeCompare(firstYear);
 		})
-		.map(([year, posts]) => ({
+		.map(([year, blogPosts]) => ({
 			year,
-			posts: posts.sort(sortBlogPosts),
+			posts: blogPosts.sort(sortBlogPosts),
 		}));
 
 	return groupedPosts;

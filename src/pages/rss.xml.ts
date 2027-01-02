@@ -31,13 +31,19 @@ export async function GET({ site }: APIContext) {
 		const content = await transform(rawContent, [
 			async (node) => {
 				// transform relative links & images to absolute ones
-				await walk(node, (node) => {
-					if (node.name === "a" && node.attributes.href?.startsWith("/")) {
-						node.attributes.href = `${baseUrl}${node.attributes.href}`;
+				await walk(node, (domNode) => {
+					if (
+						domNode.name === "a" &&
+						domNode.attributes.href?.startsWith("/")
+					) {
+						domNode.attributes.href = `${baseUrl}${domNode.attributes.href}`;
 					}
 
-					if (node.name === "img" && node.attributes.src?.startsWith("/")) {
-						node.attributes.src = `${baseUrl}${node.attributes.src}`;
+					if (
+						domNode.name === "img" &&
+						domNode.attributes.src?.startsWith("/")
+					) {
+						domNode.attributes.src = `${baseUrl}${domNode.attributes.src}`;
 					}
 				});
 				return node;

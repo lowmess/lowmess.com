@@ -1,0 +1,9 @@
+{
+	"$schema": "./node_modules/oxfmt/configuration_schema.json",
+	"useTabs": true,
+	"proseWrap": "never",
+	"printWidth": 80,
+	"sortPackageJson": false,
+	"astro": {},
+	"ignorePatterns": ["package.json", "package-lock.json", "*.d.ts", "*.mdx"]
+}

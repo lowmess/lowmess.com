@@ -24,7 +24,7 @@ jobs:
         run: npm ci --ignore-scripts
 
       - name: Lint JS-like files
-        run: npx eslint .  --max-warnings 0
+        run: npx oxlint .  --max-warnings 0
 
   typecheck:
     name: Typecheck

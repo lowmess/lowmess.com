@@ -13,7 +13,7 @@ export async function getStaticPaths() {
 
 export async function GET({ params }: APIContext) {
 	const { slug } = params;
-	const post = allPosts.find((post) => post.id === slug);
+	const post = allPosts.find((blogPost) => blogPost.id === slug);
 
 	if (!post) {
 		return new Response(null, {

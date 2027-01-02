@@ -1,0 +1,24 @@
+{
+	"$schema": "./node_modules/oxlint/configuration_schema.json",
+	"plugins": ["typescript", "import", "jsx-a11y"],
+	"categories": {
+		"correctness": "error",
+		"suspicious": "warn"
+	},
+	"env": {
+		"builtin": true
+	},
+	"ignorePatterns": [".astro/**"],
+	"overrides": [
+		{
+			"files": ["*.astro", "**/*.astro"],
+			"globals": {
+				"Fragment": "readonly"
+			},
+			"env": {
+				"astro": true,
+				"node": true
+			}
+		}
+	]
+}
