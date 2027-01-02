@@ -6,11 +6,13 @@ type Props<Tag extends HTMLTag> = Polymorphic<{ as: Tag }>;
 const { as: Tag = "div", class: className, ...props } = Astro.props;
 ---
 
-<Tag class:list={["numbered-section", className]} {...props}><slot /></Tag>
+<Tag class:list={["numbered-section", className]} {...props}>
+	<slot />
+</Tag>
 
 <style>
 	.numbered-section {
-		--counter-size: var(--font-size-sm);
+		--counter-size: var(--font-size-counter);
 		--size: calc(var(--counter-size) + (var(--space-sm) * 2) + 2px);
 		position: relative;
 		counter-increment: numbered-section 1;
@@ -22,7 +24,7 @@ const { as: Tag = "div", class: className, ...props } = Astro.props;
 		&::before,
 		&::after {
 			position: absolute;
-			top: calc(var(--size) * -0.1625);
+			top: round(down, calc(var(--size) * -0.1625), 1px);
 			left: calc(
 				var(--content-padding-inline-start) * -1 - (var(--size) * 0.5) -
 					(var(--outline-width) * 0.5)
@@ -56,10 +58,6 @@ const { as: Tag = "div", class: className, ...props } = Astro.props;
 
 			@media print {
 				display: none;
-			}
-
-			@media (min-width: 30em) {
-				translate: -1px;
 			}
 		}
 

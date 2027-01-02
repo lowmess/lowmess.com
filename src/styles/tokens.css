@@ -24,15 +24,58 @@
 
 	/* typography */
 	/* @link https://utopia.fyi/type/calculator?c=320,16,1.2,1280,20,1.25,6,2,&s=0.75|0.5|0.25,1.5|2|3|4|6,s-l&g=s,s,2xl,12 */
-	--font-size-xs: clamp(0.6944rem, 0.6593rem + 0.1759vw, 0.8rem);
-	--font-size-sm: clamp(0.8333rem, 0.7778rem + 0.2778vw, 1rem);
-	--font-size-md: clamp(1rem, 0.9167rem + 0.4167vw, 1.25rem);
-	--font-size-lg: clamp(1.2rem, 1.0792rem + 0.6042vw, 1.5625rem);
-	--font-size-xl: clamp(1.44rem, 1.269rem + 0.8552vw, 1.9531rem);
-	--font-size-xxl: clamp(1.728rem, 1.4902rem + 1.189vw, 2.4414rem);
-	--font-size-subheading: clamp(2.0736rem, 1.7475rem + 1.6303vw, 3.0518rem);
-	--font-size-heading: clamp(2.4883rem, 2.0462rem + 2.2106vw, 3.8147rem);
-	--font-size-title: clamp(2.986rem, 2.3919rem + 2.9706vw, 4.7684rem);
+	--font-size-increment: 2px;
+	--font-size-xs: round(
+		down,
+		clamp(0.6944rem, 0.6593rem + 0.1759vw, 0.8rem),
+		var(--font-size-increment)
+	);
+	--font-size-sm: round(
+		down,
+		clamp(0.8333rem, 0.7778rem + 0.2778vw, 1rem),
+		var(--font-size-increment)
+	);
+	--font-size-md: round(
+		down,
+		clamp(1rem, 0.9167rem + 0.4167vw, 1.25rem),
+		var(--font-size-increment)
+	);
+	--font-size-lg: round(
+		down,
+		clamp(1.2rem, 1.0792rem + 0.6042vw, 1.5625rem),
+		var(--font-size-increment)
+	);
+	--font-size-xl: round(
+		down,
+		clamp(1.44rem, 1.269rem + 0.8552vw, 1.9531rem),
+		var(--font-size-increment)
+	);
+	--font-size-xxl: round(
+		down,
+		clamp(1.728rem, 1.4902rem + 1.189vw, 2.4414rem),
+		var(--font-size-increment)
+	);
+	--font-size-subheading: round(
+		down,
+		clamp(2.0736rem, 1.7475rem + 1.6303vw, 3.0518rem),
+		var(--font-size-increment)
+	);
+	--font-size-heading: round(
+		down,
+		clamp(2.4883rem, 2.0462rem + 2.2106vw, 3.8147rem),
+		var(--font-size-increment)
+	);
+	--font-size-title: round(
+		down,
+		clamp(2.986rem, 2.3919rem + 2.9706vw, 4.7684rem),
+		var(--font-size-increment)
+	);
+	--font-size-counter: round(
+		down,
+		clamp(0.8333rem, 0.7778rem + 0.2778vw, 1rem),
+		/* based on `--font-size-sm`. should always be an odd number to improve alignment */
+		3px
+	);
 
 	--line-height-solid: 1;
 	--line-height-heading: 1.25;
