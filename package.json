@@ -1,67 +1,67 @@
 {
-  "name": "lowmess",
-  "version": "6.0.0",
-  "type": "module",
-  "description": "The website and portfolio of Alec Lomas",
-  "scripts": {
-    "dev": "astro dev",
-    "start": "astro dev",
-    "build": "astro build",
-    "preview": "astro preview",
-    "check": "astro check --minimumFailingSeverity warning",
-    "astro": "astro",
-    "prepare": "husky"
-  },
-  "imports": {
-    "#*": "./src/*"
-  },
-  "repository": {
-    "type": "git",
-    "url": "git+https://github.com/lowmess/lowmess.git"
-  },
-  "keywords": [
-    "portfolio",
-    "frontend",
-    "design"
-  ],
-  "author": "Alec Lomas",
-  "license": "MIT",
-  "bugs": {
-    "url": "https://github.com/lowmess/lowmess/issues"
-  },
-  "homepage": "https://lowmess.com",
-  "dependencies": {
-    "@astrojs/check": "^0.9.12",
-    "@astrojs/mdx": "^8.2.0",
-    "@astrojs/rss": "^4.0.20",
-    "@astrojs/sitemap": "^3.7.8",
-    "@astrojs/ts-plugin": "^1.11.1",
-    "@shikijs/transformers": "^4.6.1",
-    "astro": "^7.5.2",
-    "postcss-preset-env": "^11.6.3",
-    "react": "^19.3.1",
-    "sanitize.css": "^13.0.0",
-    "satori": "^0.64.3",
-    "sharp": "^0.35.5",
-    "ultrahtml": "^1.7.0"
-  },
-  "devDependencies": {
-    "@astrojs/compiler-rs": "^0.6.0",
-    "@types/node": "^22.20.1",
-    "@types/react": "^19.3.0",
-    "husky": "^9.1.7",
-    "lint-staged": "^17.7.0",
-    "oxfmt": "^0.84.0",
-    "oxlint": "^1.99.0",
-    "typescript": "^6.0.3"
-  },
-  "lint-staged": {
-    "!(*.d.ts)*.{js,cjs,mjs,jsx,ts,tsx,astro}": [
-      "oxlint --fix --max-warnings 0",
-      "oxfmt"
-    ],
-    "*.{json,css,md,mdx}": [
-      "oxfmt"
-    ]
-  }
+	"name": "lowmess",
+	"version": "6.0.0",
+	"type": "module",
+	"description": "The website and portfolio of Alec Lomas",
+	"scripts": {
+		"dev": "astro dev",
+		"start": "astro dev",
+		"build": "astro build",
+		"preview": "astro preview",
+		"check": "astro check --minimumFailingSeverity warning",
+		"astro": "astro",
+		"prepare": "husky"
+	},
+	"imports": {
+		"#*": "./src/*"
+	},
+	"repository": {
+		"type": "git",
+		"url": "git+https://github.com/lowmess/lowmess.git"
+	},
+	"keywords": [
+		"portfolio",
+		"frontend",
+		"design"
+	],
+	"author": "Alec Lomas",
+	"license": "MIT",
+	"bugs": {
+		"url": "https://github.com/lowmess/lowmess/issues"
+	},
+	"homepage": "https://lowmess.com",
+	"dependencies": {
+		"@astrojs/check": "^0.9.12",
+		"@astrojs/mdx": "^8.2.0",
+		"@astrojs/rss": "^4.0.20",
+		"@astrojs/sitemap": "^3.7.8",
+		"@astrojs/ts-plugin": "^1.11.1",
+		"@shikijs/transformers": "^4.6.1",
+		"astro": "^7.5.2",
+		"postcss-preset-env": "^11.6.3",
+		"react": "^19.3.1",
+		"sanitize.css": "^13.0.0",
+		"satori": "^0.64.3",
+		"sharp": "^0.35.5",
+		"ultrahtml": "^1.7.0"
+	},
+	"devDependencies": {
+		"@astrojs/compiler-rs": "^0.6.0",
+		"@types/node": "^26.6.12",
+		"@types/react": "^19.3.4",
+		"husky": "^9.1.7",
+		"lint-staged": "^17.7.0",
+		"oxfmt": "^0.84.0",
+		"oxlint": "^1.99.0",
+		"typescript": "^6.0.3"
+	},
+	"lint-staged": {
+		"!(*.d.ts)*.{js,cjs,mjs,jsx,ts,tsx,astro}": [
+			"oxlint --fix --max-warnings 0",
+			"oxfmt --no-error-on-unmatched-pattern"
+		],
+		"*.{json,css,md,mdx}": [
+			"oxfmt --no-error-on-unmatched-pattern"
+		]
+	}
 }
